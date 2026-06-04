@@ -38,9 +38,18 @@ def test_add_new_user(setup_database, connection):
 
 # İşte yazabileceğiniz bazı testler:
 """
-Var olan bir kullanıcı adıyla kullanıcı eklemeye çalışmayı test etme.
 Başarılı kullanıcı doğrulamasını test etme.
-Var olmayan bir kullanıcıyla doğrulama yapmayı test etme.
 Yanlış şifreyle doğrulama yapmayı test etme.
 Kullanıcı listesinin doğru şekilde görüntülenmesini test etme.
 """
+
+
+def test_add_exist_user(setup_database, connection):
+    """Var olan bir kullanıcı adıyla kullanıcı eklemeye çalışmayı test etme."""
+    result = add_user("aa","aaa","a") 
+    assert  result == False
+
+def test_non_exist(setup_database, connection):
+    """Var olmayan bir kullanıcıyla doğrulama yapmayı test etme."""
+    result = authenticate_user("acbsahj","fdafsd")
+    assert result == False
